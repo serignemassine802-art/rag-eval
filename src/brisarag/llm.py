@@ -127,6 +127,17 @@ def _truncate(v: list[float], dim: int) -> list[float]:
     return [x / n for x in v]
 
 
+def usage_from(u) -> Usage:
+    """Tokens de entrada y salida. En Gemini 3 los tokens de razonamiento se facturan como salida
+    y no siempre vienen en completion_tokens: salida = total - entrada (si hay total)."""
+    if u is None:
+        return Usage()
+    p = int(getattr(u, "prompt_tokens", 0) or 0)
+    c = int(getattr(u, "completion_tokens", 0) or 0)
+    t = int(getattr(u, "total_tokens", 0) or 0)
+    return Usage(p, max(c, t - p) if t else c)
+
+
 class OpenAICompatGenerator:
     def __init__(self, cfg: Settings, model: str | None = None, limiter: RateLimiter | None = None):
         from openai import OpenAI
@@ -144,6 +155,5 @@ class OpenAICompatGenerator:
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]),
             self.cfg.max_retries)
         text = (resp.choices[0].message.content or "") if resp.choices else ""
-        u = getattr(resp, "usage", None)
-        usage = Usage(int(getattr(u, "prompt_tokens", 0) or 0), int(getattr(u, "completion_tokens", 0) or 0))
+        usage = usage_from(getattr(resp, "usage", None))
         return Completion(text=text, usage=usage, model=getattr(resp, "model", None) or self.model)

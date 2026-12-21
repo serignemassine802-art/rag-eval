@@ -37,10 +37,10 @@ def _float(name: str, default: float) -> float:
 class Settings:
     database_url: str = field(default_factory=lambda: os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/rag"))
     # Modelos (por entorno). Por defecto, modelos de Gemini con capa gratuita.
-    gen_model: str = field(default_factory=lambda: os.getenv("GEN_MODEL", "gemini-2.5-flash-lite"))
+    gen_model: str = field(default_factory=lambda: os.getenv("GEN_MODEL", "gemini-3.1-flash-lite"))
     embed_model: str = field(default_factory=lambda: os.getenv("EMBED_MODEL", "gemini-embedding-001"))
     embed_dim: int = field(default_factory=lambda: _int("EMBED_DIM", 768))
-    eval_model: str = field(default_factory=lambda: os.getenv("EVAL_MODEL", "gemini-2.5-flash"))
+    eval_model: str = field(default_factory=lambda: os.getenv("EVAL_MODEL", "gemini-3-flash-preview"))
     eval_embed_model: str = field(default_factory=lambda: os.getenv("EVAL_EMBED_MODEL", "gemini-embedding-001"))
     llm_base_url: str = field(default_factory=lambda: os.getenv("LLM_BASE_URL", GEMINI_OPENAI_BASE_URL))
     # RAG
@@ -55,11 +55,11 @@ class Settings:
     max_retries: int = field(default_factory=lambda: _int("LLM_MAX_RETRIES", 5))
     # Precios en USD por millón de tokens (tarifa de pago de Gemini, para coste equivalente;
     # en la capa gratuita el coste real es 0). Fuente: ai.google.dev/gemini-api/docs/pricing.
-    price_gen_in: float = field(default_factory=lambda: _float("PRICE_GEN_INPUT_PER_M", 0.10))
-    price_gen_out: float = field(default_factory=lambda: _float("PRICE_GEN_OUTPUT_PER_M", 0.40))
+    price_gen_in: float = field(default_factory=lambda: _float("PRICE_GEN_INPUT_PER_M", 0.25))
+    price_gen_out: float = field(default_factory=lambda: _float("PRICE_GEN_OUTPUT_PER_M", 1.50))
     price_embed_in: float = field(default_factory=lambda: _float("PRICE_EMBED_INPUT_PER_M", 0.15))
-    price_eval_in: float = field(default_factory=lambda: _float("PRICE_EVAL_INPUT_PER_M", 0.30))
-    price_eval_out: float = field(default_factory=lambda: _float("PRICE_EVAL_OUTPUT_PER_M", 2.50))
+    price_eval_in: float = field(default_factory=lambda: _float("PRICE_EVAL_INPUT_PER_M", 0.50))
+    price_eval_out: float = field(default_factory=lambda: _float("PRICE_EVAL_OUTPUT_PER_M", 3.00))
     raw_dir: Path = field(default_factory=lambda: Path(os.getenv("RAW_DIR", ROOT / "data" / "raw")))
 
     @property
