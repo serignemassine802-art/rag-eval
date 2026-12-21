@@ -39,11 +39,9 @@ def test_real_embeddings_dimension():
 
 
 def test_real_ragas_faithfulness_reads_value():
+    pytest.importorskip("ragas", reason="Ragas sólo está instalado en el entorno aislado del evaluador")
     sys.path.insert(0, str(ROOT / "evaluation"))
-    try:
-        import ragas_eval
-    except ImportError:
-        pytest.skip("Ragas sólo está instalado en el entorno aislado")
+    import ragas_eval
     meter = ragas_eval.UsageMeter()
     faith, _ = ragas_eval.build_metrics(meter)
     r = asyncio.run(ragas_eval._score(faith, user_input="¿Cuota juvenil?", response="Son 22 euros al mes.",

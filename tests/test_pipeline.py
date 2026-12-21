@@ -98,3 +98,14 @@ def test_empty_question_is_an_error(conn, cfg, embedder):
     ingest(conn, cfg, embedder)
     r = answer("   ", conn, cfg, embedder, ScriptedGenerator())
     assert r.abstained and r.error and r.error.startswith("retrieval")
+
+
+def test_usage_counts_reasoning_tokens_as_output():
+    from types import SimpleNamespace
+
+    from brisarag.llm import usage_from
+
+    u = usage_from(SimpleNamespace(prompt_tokens=10, completion_tokens=6, total_tokens=251))
+    assert (u.input_tokens, u.output_tokens) == (10, 241)
+    assert usage_from(SimpleNamespace(prompt_tokens=10, completion_tokens=6, total_tokens=0)).output_tokens == 6
+    assert usage_from(None).input_tokens == 0
