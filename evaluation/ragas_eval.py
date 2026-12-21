@@ -41,8 +41,12 @@ class UsageMeter:
         except Exception:  # noqa: BLE001
             return
         self.calls += 1
-        self.input_tokens += int(usage.get("prompt_tokens") or 0)
-        self.output_tokens += int(usage.get("completion_tokens") or 0)
+        p = int(usage.get("prompt_tokens") or 0)
+        c = int(usage.get("completion_tokens") or 0)
+        t = int(usage.get("total_tokens") or 0)
+        self.input_tokens += p
+        # Gemini 3: el razonamiento se factura como salida → salida = total - entrada
+        self.output_tokens += max(c, t - p) if t else c
 
     def snapshot(self) -> tuple[int, int, int]:
         return self.input_tokens, self.output_tokens, self.calls
@@ -60,7 +64,7 @@ def build_metrics(meter: UsageMeter):
         http_client=httpx.AsyncClient(timeout=120, event_hooks={"response": [meter.hook]}),
         max_retries=4,
     )
-    llm = llm_factory(os.getenv("EVAL_MODEL", "gemini-2.5-flash"), provider="openai", client=client,
+    llm = llm_factory(os.getenv("EVAL_MODEL", "gemini-3-flash-preview"), provider="openai", client=client,
                       temperature=0.0)
     emb = embedding_factory("openai", model=os.getenv("EVAL_EMBED_MODEL", "gemini-embedding-001"), client=client)
     return Faithfulness(llm=llm), AnswerRelevancy(llm=llm, embeddings=emb, strictness=int(os.getenv("RAGAS_STRICTNESS", "3")))
@@ -132,7 +136,7 @@ def _trace(lf, run_name: str, a: dict, row: dict, usage: dict) -> None:
         with propagate_attributes(trace_name="ragas-evaluator", session_id=f"{run_name}-evaluator",
                                   tags=[run_name, "evaluator"], metadata={"question_id": a["id"]}):
             with lf.start_as_current_observation(
-                    name="ragas-evaluator", as_type="generation", model=os.getenv("EVAL_MODEL", "gemini-2.5-flash"),
+                    name="ragas-evaluator", as_type="generation", model=os.getenv("EVAL_MODEL", "gemini-3-flash-preview"),
                     input={"question": a["question"], "response": a["answer"]},
                     metadata={"rag_trace_id": a.get("trace_id"), "calls": usage["calls"]}) as g:
                 g.update(output={k: row[k] for k in ("faithfulness", "answer_relevancy")},
@@ -149,11 +153,11 @@ def _trace(lf, run_name: str, a: dict, row: dict, usage: dict) -> None:
 def main() -> None:
     run_dir = Path(sys.argv[1])
     rows = asyncio.run(evaluate(run_dir, rpm=int(os.getenv("EVAL_RPM", "8")),
-                                price_in=float(os.getenv("PRICE_EVAL_INPUT_PER_M", "0.30")),
-                                price_out=float(os.getenv("PRICE_EVAL_OUTPUT_PER_M", "2.50"))))
+                                price_in=float(os.getenv("PRICE_EVAL_INPUT_PER_M", "0.50")),
+                                price_out=float(os.getenv("PRICE_EVAL_OUTPUT_PER_M", "3.00"))))
     (run_dir / "ragas.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     (run_dir / "ragas_meta.json").write_text(json.dumps({
-        "eval_model": os.getenv("EVAL_MODEL", "gemini-2.5-flash"),
+        "eval_model": os.getenv("EVAL_MODEL", "gemini-3-flash-preview"),
         "eval_embed_model": os.getenv("EVAL_EMBED_MODEL", "gemini-embedding-001"),
         "strictness": int(os.getenv("RAGAS_STRICTNESS", "3")),
         "versions": {p: _v(p) for p in ("ragas", "langchain-community", "openai", "instructor", "langfuse")},
