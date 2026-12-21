@@ -32,11 +32,13 @@ Los modelos se eligen con variables de entorno (`GEN_MODEL`, `EMBED_MODEL`, `EVA
 
 | Uso | Modelo | Precio de pago (USD / 1M tokens) usado para el coste equivalente |
 |---|---|---|
-| Generación | `gemini-2.5-flash-lite` | entrada 0,10 · salida 0,40 |
+| Generación | `gemini-3.1-flash-lite` | entrada 0,25 · salida 1,50 |
 | Embeddings | `gemini-embedding-001` (768 dimensiones) | entrada 0,15 |
-| Evaluador Ragas | `gemini-2.5-flash` + `gemini-embedding-001` | entrada 0,30 · salida 2,50 |
+| Evaluador Ragas | `gemini-3-flash-preview` + `gemini-embedding-001` | entrada 0,50 · salida 3,00 |
 
-En la capa gratuita el coste real es 0. El coste se calcula con la tarifa de pago (fuente: ai.google.dev/gemini-api/docs/pricing, diciembre de 2026) y se envía a Langfuse en `cost_details`, así que no depende de que Langfuse reconozca el modelo. Si el modelo cambia, se actualizan las variables `PRICE_*`.
+En la capa gratuita el coste real es 0. El coste se calcula con la tarifa de pago (fuente: ai.google.dev/gemini-api/docs/pricing, diciembre de 2026) y se envía a Langfuse en `cost_details`, así que no depende de que Langfuse reconozca el modelo. Si el modelo cambia, se actualizan las variables `PRICE_*`. Los modelos Gemini 3 facturan el razonamiento como salida: se cuenta como `total_tokens − prompt_tokens`, no solo como `completion_tokens`.
+
+Los modelos `gemini-2.5-*` ya no están disponibles para claves nuevas (la API devuelve 404); por eso se usan `gemini-3.1-flash-lite` y `gemini-3-flash-preview`.
 
 ## Datos y evaluación
 
