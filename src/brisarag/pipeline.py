@@ -11,7 +11,9 @@ from .llm import Embedder, Generator, LLMError, Usage
 from .prompts import ABSTAIN_MARK, ABSTAIN_TEXT, build_user_message, system_prompt
 from .retrieve import Hit, search
 
-_CITE = re.compile(r"\[(cdb-\d{2})\]")
+# Admite citas simples [cdb-01] y agrupadas [cdb-09, cdb-07] (visto en la ejecución real, t14).
+_CITE_GROUP = re.compile(r"\[\s*(cdb-\d{2}(?:\s*[,;]\s*cdb-\d{2})*)\s*\]")
+_CITE_ID = re.compile(r"cdb-\d{2}")
 
 
 @dataclass
@@ -45,7 +47,7 @@ def parse_response(text: str, retrieved_docs: list[str]) -> tuple[bool, list[str
     """Devuelve (abstención, fuentes válidas, citas inválidas)."""
     if ABSTAIN_MARK in text or not text.strip():
         return True, [], []
-    cited = list(dict.fromkeys(_CITE.findall(text)))
+    cited = list(dict.fromkeys(i for g in _CITE_GROUP.findall(text) for i in _CITE_ID.findall(g)))
     valid = [c for c in cited if c in retrieved_docs]
     invalid = [c for c in cited if c not in retrieved_docs]
     return False, valid, invalid
