@@ -1,0 +1,40 @@
+{
+  "run": "validation_v1",
+  "finished": "2026-12-21T11:04:11+00:00",
+  "settings": {
+    "database_url": "postgresql://***@localhost:5432/rag",
+    "gen_model": "gemini-3.1-flash-lite",
+    "embed_model": "gemini-embedding-001",
+    "embed_dim": 768,
+    "eval_model": "gemini-3-flash-preview",
+    "eval_embed_model": "gemini-embedding-001",
+    "llm_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "min_similarity": 0.6861,
+    "prompt_version": "v1",
+    "temperature": 0.0,
+    "rpm": 8,
+    "max_retries": 5,
+    "price_gen_in": 0.25,
+    "price_gen_out": 1.5,
+    "price_embed_in": 0.15,
+    "price_eval_in": 0.5,
+    "price_eval_out": 3.0,
+    "raw_dir": "/content/rag-eval/data/raw",
+    "index_name": "cs300_ov50_gemini_embedding_001_768"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "packages": {
+      "openai": "3.74.1",
+      "psycopg": "3.3.10",
+      "pgvector": "0.5.1",
+      "langfuse": "5.3.0",
+      "ragas": null,
+      "langchain-community": null
+    },
+    "git_sha": "5359045"
+  }
+}
