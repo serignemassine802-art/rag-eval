@@ -1,0 +1,42 @@
+# Tests sin red (por defecto excluye @pytest.mark.llm) + reconstrucción completa con un
+# servidor OpenAI simulado: valida ingesta → RAG → Ragas → informe sin gastar cuota.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: rag}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rag
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Entorno de la aplicación (bloqueado)
+        run: pip install -r requirements.lock
+      - name: pytest (sin llm)
+        run: pytest
+      - name: Entorno aislado del evaluador (bloqueado)
+        run: |
+          python -m venv evaluation/.venv-ragas
+          evaluation/.venv-ragas/bin/pip install -r evaluation/requirements-ragas.lock
+      - name: Reconstrucción completa con API simulada
+        env:
+          LLM_BASE_URL: http://127.0.0.1:8765/v1/
+          GOOGLE_API_KEY: fake
+          LLM_RPM: "0"
+          EVAL_RPM: "0"
+          SKIP_REGRESSION: "1"
+        run: |
+          python tests/mock_openai_server.py 8765 &
+          sleep 2
+          APP_PY=python bash scripts/run_all.sh
