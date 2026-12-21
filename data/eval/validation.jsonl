@@ -1,0 +1,10 @@
+{"id": "v01", "question": "¿Cuánto cuesta la cuota familiar y a cuántas personas cubre?", "answerable": true, "reference_answer": "85 euros al mes; hasta cuatro miembros.", "relevant_docs": ["cdb-01"], "must_include": [["85"], ["4", "cuatro"]]}
+{"id": "v02", "question": "¿Qué horario tiene el club los domingos?", "answerable": true, "reference_answer": "De 9:00 a 14:00.", "relevant_docs": ["cdb-02"], "must_include": [["9"], ["14"]]}
+{"id": "v03", "question": "¿Cuántas reservas activas puede tener un socio a la vez?", "answerable": true, "reference_answer": "Como máximo 2.", "relevant_docs": ["cdb-03"], "must_include": [["2", "dos"]]}
+{"id": "v04", "question": "¿Cuánto cuesta la equipación de la academia?", "answerable": true, "reference_answer": "65 euros.", "relevant_docs": ["cdb-04"], "must_include": [["65"]]}
+{"id": "v05", "question": "¿Qué días atiende el fisioterapeuta?", "answerable": true, "reference_answer": "Martes y jueves de 17:00 a 21:00.", "relevant_docs": ["cdb-05"], "must_include": [["martes"], ["jueves"]]}
+{"id": "v06", "question": "¿Cuántas horas de voluntariado hacen falta para el certificado?", "answerable": true, "reference_answer": "40 horas.", "relevant_docs": ["cdb-07"], "must_include": [["40", "cuarenta"]]}
+{"id": "v07", "question": "¿Cuánto tarda una equipación personalizada?", "answerable": true, "reference_answer": "3 semanas desde el pedido.", "relevant_docs": ["cdb-10"], "must_include": [["3", "tres"], ["semana"]]}
+{"id": "v08", "question": "¿El club ofrece clases de yoga?", "answerable": false, "reference_answer": null, "relevant_docs": [], "must_include": []}
+{"id": "v09", "question": "¿Cuál es el teléfono de recepción?", "answerable": false, "reference_answer": null, "relevant_docs": [], "must_include": []}
+{"id": "v10", "question": "¿Hay descuento para estudiantes universitarios?", "answerable": false, "reference_answer": null, "relevant_docs": [], "must_include": []}
