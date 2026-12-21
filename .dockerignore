@@ -1,0 +1,7 @@
+.venv*
+evaluation/.venv-ragas
+__pycache__
+.pytest_cache
+results
+.env
+.git
