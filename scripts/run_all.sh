@@ -9,7 +9,7 @@ EVAL_PY="${EVAL_PY:-evaluation/.venv-ragas/bin/python}"
 export PYTHONPATH="src:."
 export RAGAS_DO_NOT_TRACK=true
 
-rm -rf results && mkdir -p results
+mkdir -p results && find results -mindepth 1 -delete
 echo "== 1. Índice vacío + ingesta de A y B (desde data/raw)"
 $APP_PY -m evaluation.run rebuild
 echo "== 2. Calibración SOLO con validación (umbral + prompt) → selection.json"
