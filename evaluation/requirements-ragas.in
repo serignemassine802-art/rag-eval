@@ -1,0 +1,7 @@
+# Entorno AISLADO del evaluador. Versiones fijadas por el enunciado.
+ragas==0.4.3
+langchain-community==0.3.31
+openai
+httpx
+langfuse
+pytest
