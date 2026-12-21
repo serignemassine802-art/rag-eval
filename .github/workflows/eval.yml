@@ -1,0 +1,65 @@
+# Evaluación REAL (Gemini, capa gratuita) desde índice vacío. Se lanza a mano:
+# Actions → eval-real → Run workflow. Guarda results/ en el repositorio.
+name: eval-real
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: rag}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rag
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_BASE_URL: ${{ secrets.LANGFUSE_BASE_URL || 'https://cloud.langfuse.com' }}
+      LANGFUSE_HOST: ${{ secrets.LANGFUSE_BASE_URL || 'https://cloud.langfuse.com' }}
+      GEN_MODEL: gemini-2.5-flash-lite
+      EMBED_MODEL: gemini-embedding-001
+      EVAL_MODEL: gemini-2.5-flash
+      EVAL_EMBED_MODEL: gemini-embedding-001
+      LLM_RPM: "8"
+      EVAL_RPM: "5"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Comprobar secretos
+        run: test -n "$GOOGLE_API_KEY" || (echo "Falta el secreto GOOGLE_API_KEY" && exit 1)
+      - name: Entornos bloqueados (aplicación + evaluador aislado)
+        run: |
+          pip install -r requirements.lock
+          python -m venv evaluation/.venv-ragas
+          evaluation/.venv-ragas/bin/pip install -r evaluation/requirements-ragas.lock
+      - name: Tests reales marcados (llm)
+        run: pytest -m llm tests/test_llm_real.py
+      - name: Reconstrucción completa y evaluación (A vs B)
+        id: run
+        run: |
+          set -o pipefail
+          APP_PY=python SKIP_REGRESSION=1 bash scripts/run_all.sh 2>&1 | tee results_log.txt
+      - name: Control de regresiones (configuración A)
+        id: regression
+        continue-on-error: true
+        run: PYTHONPATH=src:. python -m evaluation.regression results/test_A | tee results/regression_A.txt
+      - name: Guardar resultados en el repositorio
+        if: always()
+        run: |
+          mkdir -p results && cp -f results_log.txt results/run_log.txt || true
+          git config user.name "eval-bot"
+          git config user.email "eval-bot@users.noreply.github.com"
+          git add -f results
+          git commit -m "Resultados de la evaluación real ($(date -u +%Y-%m-%dT%H:%MZ))" || echo "sin cambios"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: results, path: results}
