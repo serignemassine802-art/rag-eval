@@ -1,0 +1,20 @@
+{"id": "t01", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9890125546843577}, "evaluator_usage": {"input_tokens": 4076, "output_tokens": 208, "calls": 7, "cost_usd": 0.001331, "latency_s": 4.026}}
+{"id": "t02", "faithfulness": {"value": 0.0}, "answer_relevancy": {"value": 0.8795256158511813}, "evaluator_usage": {"input_tokens": 4230, "output_tokens": 417, "calls": 7, "cost_usd": 0.001683, "latency_s": 6.093}}
+{"id": "t03", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9999568467018093}, "evaluator_usage": {"input_tokens": 4074, "output_tokens": 199, "calls": 7, "cost_usd": 0.001317, "latency_s": 3.959}}
+{"id": "t04", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9986819871547552}, "evaluator_usage": {"input_tokens": 4060, "output_tokens": 193, "calls": 7, "cost_usd": 0.0013045, "latency_s": 3.141}}
+{"id": "t05", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9580972990823851}, "evaluator_usage": {"input_tokens": 4069, "output_tokens": 207, "calls": 7, "cost_usd": 0.00132775, "latency_s": 9.333}}
+{"id": "t06", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.8565283359022876}, "evaluator_usage": {"input_tokens": 4216, "output_tokens": 412, "calls": 7, "cost_usd": 0.001672, "latency_s": 10.935}}
+{"id": "t07", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9955737616664514}, "evaluator_usage": {"input_tokens": 4060, "output_tokens": 207, "calls": 7, "cost_usd": 0.0013255, "latency_s": 3.492}}
+{"id": "t08", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.7869506943506895}, "evaluator_usage": {"input_tokens": 4195, "output_tokens": 419, "calls": 7, "cost_usd": 0.00167725, "latency_s": 2.897}}
+{"id": "t09", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.8962060046619115}, "evaluator_usage": {"input_tokens": 4172, "output_tokens": 281, "calls": 7, "cost_usd": 0.0014645, "latency_s": 3.15}}
+{"id": "t10", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.7717340709732002}, "evaluator_usage": {"input_tokens": 4143, "output_tokens": 402, "calls": 7, "cost_usd": 0.00163875, "latency_s": 3.428}}
+{"id": "t11", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.8037542622708465}, "evaluator_usage": {"input_tokens": 4229, "output_tokens": 326, "calls": 7, "cost_usd": 0.00154625, "latency_s": 3.105}}
+{"id": "t12", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.914180370616077}, "evaluator_usage": {"input_tokens": 4095, "output_tokens": 299, "calls": 7, "cost_usd": 0.00147225, "latency_s": 4.416}}
+{"id": "t13", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.8227692931582107}, "evaluator_usage": {"input_tokens": 4244, "output_tokens": 296, "calls": 7, "cost_usd": 0.001505, "latency_s": 3.108}}
+{"id": "t14", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.8290690282233054}, "evaluator_usage": {"input_tokens": 4191, "output_tokens": 315, "calls": 7, "cost_usd": 0.00152025, "latency_s": 3.85}}
+{"id": "t15", "skipped": "abstencion"}
+{"id": "t16", "skipped": "abstencion"}
+{"id": "t17", "skipped": "abstencion"}
+{"id": "t18", "skipped": "abstencion"}
+{"id": "t19", "skipped": "abstencion"}
+{"id": "t20", "skipped": "abstencion"}
