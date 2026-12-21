@@ -1,0 +1,10 @@
+{"id": "v01", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9894947392053091}, "evaluator_usage": {"input_tokens": 4161, "output_tokens": 2236, "calls": 7, "cost_usd": 0.0087885, "latency_s": 12.545}}
+{"id": "v02", "faithfulness": {"error": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit."}, "answer_relevancy": {"value": 0.9981989286852154}, "evaluator_usage": {"input_tokens": 2642, "output_tokens": 2141, "calls": 6, "cost_usd": 0.007744, "latency_s": 12.74}}
+{"id": "v03", "faithfulness": {"error": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit."}, "answer_relevancy": {"value": 0.9895597790625605}, "evaluator_usage": {"input_tokens": 2618, "output_tokens": 2037, "calls": 6, "cost_usd": 0.00742, "latency_s": 10.479}}
+{"id": "v04", "faithfulness": {"value": 1.0}, "answer_relevancy": {"value": 0.9536816786065466}, "evaluator_usage": {"input_tokens": 4038, "output_tokens": 2601, "calls": 7, "cost_usd": 0.009822, "latency_s": 13.734}}
+{"id": "v05", "faithfulness": {"error": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit."}, "answer_relevancy": {"value": 0.8447135799745097}, "evaluator_usage": {"input_tokens": 2663, "output_tokens": 2297, "calls": 6, "cost_usd": 0.0082225, "latency_s": 14.578}}
+{"id": "v06", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.758}}
+{"id": "v07", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 14.493}}
+{"id": "v08", "skipped": "abstencion"}
+{"id": "v09", "skipped": "abstencion"}
+{"id": "v10", "skipped": "abstencion"}

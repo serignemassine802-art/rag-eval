@@ -1,0 +1,20 @@
+{"id": "t01", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.707}}
+{"id": "t02", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.579}}
+{"id": "t03", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.881}}
+{"id": "t04", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.78}}
+{"id": "t05", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.623}}
+{"id": "t06", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.559}}
+{"id": "t07", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.001}}
+{"id": "t08", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 14.103}}
+{"id": "t09", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.162}}
+{"id": "t10", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 699, "output_tokens": 293, "calls": 1, "cost_usd": 0.0012285, "latency_s": 15.773}}
+{"id": "t11", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.615}}
+{"id": "t12", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.29}}
+{"id": "t13", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 13.95}}
+{"id": "t14", "faithfulness": {"error": "InstructorRetryException: Error code: 429"}, "answer_relevancy": {"error": "InstructorRetryException: Error code: 429"}, "evaluator_usage": {"input_tokens": 0, "output_tokens": 0, "calls": 0, "cost_usd": 0.0, "latency_s": 12.618}}
+{"id": "t15", "skipped": "abstencion"}
+{"id": "t16", "skipped": "abstencion"}
+{"id": "t17", "skipped": "abstencion"}
+{"id": "t18", "skipped": "abstencion"}
+{"id": "t19", "skipped": "abstencion"}
+{"id": "t20", "skipped": "abstencion"}
