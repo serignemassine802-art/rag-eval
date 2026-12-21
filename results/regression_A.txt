@@ -1,0 +1,1 @@
+OK test_A: todas las métricas superan los umbrales de validación
