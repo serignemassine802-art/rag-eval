@@ -1,0 +1,13 @@
+{
+  "eval_model": "gemini-3.1-flash-lite",
+  "eval_embed_model": "gemini-embedding-001",
+  "strictness": 3,
+  "versions": {
+    "ragas": "0.4.3",
+    "langchain-community": "0.3.31",
+    "openai": "3.74.1",
+    "instructor": "1.18.0",
+    "langfuse": "5.3.0"
+  },
+  "python": "3.13.18"
+}
