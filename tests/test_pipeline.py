@@ -15,6 +15,12 @@ def test_parse_response_valid_and_invalid_citations():
     assert not abst and ok == ["cdb-01"] and bad == ["cdb-09"]
 
 
+def test_parse_response_grouped_citations():
+    # Caso real (t14): el modelo agrupó dos fuentes en un solo corchete.
+    abst, ok, bad = parse_response("Prioridad en la inscripción [cdb-09, cdb-07]. Precio [cdb-09].", ["cdb-09", "cdb-07"])
+    assert not abst and ok == ["cdb-09", "cdb-07"] and bad == []
+
+
 def test_parse_response_abstention_and_empty():
     assert parse_response(ABSTAIN_MARK, ["cdb-01"])[0]
     assert parse_response("   ", ["cdb-01"])[0]
