@@ -1,0 +1,602 @@
+== 1. Índice vacío + ingesta de A y B (desde data/raw)
+2026-12-21 10:58:39,753 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:58:47,235 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:58:54,744 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:02,243 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:09,738 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:17,240 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:24,732 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:32,226 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:39,734 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:47,229 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 10:59:47,245 INFO brisarag.ingest ingest {'index_name': 'cs300_ov50_gemini_embedding_001_768', 'docs_seen': 10, 'docs_new': 10, 'docs_unchanged': 0, 'chunks_inserted': 38, 'chunks_skipped_duplicate': 0, 'embed_usage': {'input_tokens': 0, 'output_tokens': 0}}
+2026-12-21 10:59:54,721 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:02,212 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:09,709 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:17,236 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:24,735 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:32,228 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:39,722 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:47,256 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:00:54,720 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:02,199 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:02,220 INFO brisarag.ingest ingest {'index_name': 'cs1200_ov50_gemini_embedding_001_768', 'docs_seen': 10, 'docs_new': 10, 'docs_unchanged': 0, 'chunks_inserted': 10, 'chunks_skipped_duplicate': 0, 'embed_usage': {'input_tokens': 0, 'output_tokens': 0}}
+2026-12-21 11:01:02,222 INFO evaluation rebuild terminado en 143.3 s
+{
+  "started": "2026-12-21T10:58:39+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "packages": {
+      "openai": "3.74.1",
+      "psycopg": "3.3.10",
+      "pgvector": "0.5.1",
+      "langfuse": "5.3.0",
+      "ragas": null,
+      "langchain-community": null
+    },
+    "git_sha": "5359045"
+  },
+  "configs": {
+    "A": {
+      "settings": {
+        "database_url": "postgresql://***@localhost:5432/rag",
+        "gen_model": "gemini-3.1-flash-lite",
+        "embed_model": "gemini-embedding-001",
+        "embed_dim": 768,
+        "eval_model": "gemini-3-flash-preview",
+        "eval_embed_model": "gemini-embedding-001",
+        "llm_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "chunk_size": 300,
+        "chunk_overlap": 50,
+        "top_k": 5,
+        "min_similarity": 0.0,
+        "prompt_version": "v1",
+        "temperature": 0.0,
+        "rpm": 8,
+        "max_retries": 5,
+        "price_gen_in": 0.25,
+        "price_gen_out": 1.5,
+        "price_embed_in": 0.15,
+        "price_eval_in": 0.5,
+        "price_eval_out": 3.0,
+        "raw_dir": "/content/rag-eval/data/raw",
+        "index_name": "cs300_ov50_gemini_embedding_001_768"
+      },
+      "ingest": {
+        "index_name": "cs300_ov50_gemini_embedding_001_768",
+        "docs_seen": 10,
+        "docs_new": 10,
+        "docs_unchanged": 0,
+        "chunks_inserted": 38,
+        "chunks_skipped_duplicate": 0,
+        "embed_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "counts": [
+        10,
+        38
+      ]
+    },
+    "B": {
+      "settings": {
+        "database_url": "postgresql://***@localhost:5432/rag",
+        "gen_model": "gemini-3.1-flash-lite",
+        "embed_model": "gemini-embedding-001",
+        "embed_dim": 768,
+        "eval_model": "gemini-3-flash-preview",
+        "eval_embed_model": "gemini-embedding-001",
+        "llm_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "chunk_size": 1200,
+        "chunk_overlap": 50,
+        "top_k": 5,
+        "min_similarity": 0.0,
+        "prompt_version": "v1",
+        "temperature": 0.0,
+        "rpm": 8,
+        "max_retries": 5,
+        "price_gen_in": 0.25,
+        "price_gen_out": 1.5,
+        "price_embed_in": 0.15,
+        "price_eval_in": 0.5,
+        "price_eval_out": 3.0,
+        "raw_dir": "/content/rag-eval/data/raw",
+        "index_name": "cs1200_ov50_gemini_embedding_001_768"
+      },
+      "ingest": {
+        "index_name": "cs1200_ov50_gemini_embedding_001_768",
+        "docs_seen": 10,
+        "docs_new": 10,
+        "docs_unchanged": 0,
+        "chunks_inserted": 10,
+        "chunks_skipped_duplicate": 0,
+        "embed_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "counts": [
+        10,
+        10
+      ]
+    }
+  },
+  "finished": "2026-12-21T11:01:02+00:00"
+}
+== 2. Calibración SOLO con validación (umbral + prompt) → selection.json
+2026-12-21 11:01:03,842 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:11,301 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:18,775 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:26,313 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:33,799 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:41,320 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:48,811 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:01:56,298 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:02:03,860 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:02:11,333 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:02:11,873 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:02:20,791 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:20,797 INFO evaluation validation_v1 v01 abst=False sources=['cdb-01']
+2026-12-21 11:02:26,848 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:02:35,183 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:35,188 INFO evaluation validation_v1 v02 abst=False sources=['cdb-02']
+2026-12-21 11:02:41,854 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:02:50,226 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:50,234 INFO evaluation validation_v1 v03 abst=False sources=['cdb-03']
+2026-12-21 11:02:56,860 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:03:04,798 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:04,803 INFO evaluation validation_v1 v04 abst=False sources=['cdb-04']
+2026-12-21 11:03:11,873 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:03:19,931 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:19,935 INFO evaluation validation_v1 v05 abst=False sources=['cdb-05']
+2026-12-21 11:03:26,853 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:03:34,737 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:34,741 INFO evaluation validation_v1 v06 abst=False sources=['cdb-07']
+2026-12-21 11:03:41,856 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:03:49,874 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:49,878 INFO evaluation validation_v1 v07 abst=False sources=['cdb-10']
+2026-12-21 11:03:56,855 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:03:56,859 INFO evaluation validation_v1 v08 abst=True sources=[]
+2026-12-21 11:04:04,332 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:04:04,336 INFO evaluation validation_v1 v09 abst=True sources=[]
+2026-12-21 11:04:11,844 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:04:11,847 INFO evaluation validation_v1 v10 abst=True sources=[]
+2026-12-21 11:04:12,207 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:04:20,282 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:04:20,287 INFO evaluation validation_v2 v01 abst=False sources=['cdb-01']
+2026-12-21 11:04:27,209 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:04:35,303 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:04:35,307 INFO evaluation validation_v2 v02 abst=False sources=['cdb-02']
+2026-12-21 11:04:42,195 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:04:50,259 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:04:50,265 INFO evaluation validation_v2 v03 abst=False sources=['cdb-03']
+2026-12-21 11:04:57,200 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:05:05,350 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:05:05,357 INFO evaluation validation_v2 v04 abst=False sources=['cdb-04']
+2026-12-21 11:05:12,203 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:05:20,093 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:05:20,099 INFO evaluation validation_v2 v05 abst=False sources=['cdb-05']
+2026-12-21 11:05:27,214 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:05:36,298 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:05:36,303 INFO evaluation validation_v2 v06 abst=False sources=['cdb-07']
+2026-12-21 11:05:42,215 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:05:50,421 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:05:50,428 INFO evaluation validation_v2 v07 abst=False sources=['cdb-10']
+2026-12-21 11:05:57,214 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:05:57,221 INFO evaluation validation_v2 v08 abst=True sources=[]
+2026-12-21 11:06:04,730 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:06:04,735 INFO evaluation validation_v2 v09 abst=True sources=[]
+2026-12-21 11:06:12,213 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:06:12,216 INFO evaluation validation_v2 v10 abst=True sources=[]
+2026-12-21 11:06:12,369 INFO evaluation calibrate terminado en 309.4 s
+{
+  "created": "2026-12-21T11:06:12+00:00",
+  "based_on": "validation",
+  "config_used": "A",
+  "min_similarity": 0.6861,
+  "threshold_search": {
+    "aciertos": 10,
+    "total": 10
+  },
+  "best_scores_validation": {
+    "v01": 0.7753057699483523,
+    "v02": 0.7558381411318845,
+    "v03": 0.7103162074931441,
+    "v04": 0.7965951867811507,
+    "v05": 0.7525158970068596,
+    "v06": 0.7513410881294577,
+    "v07": 0.7935326570067911,
+    "v08": 0.6619754134631012,
+    "v09": 0.6222302027960734,
+    "v10": 0.636864668893296
+  },
+  "prompt_version": "v1",
+  "prompt_scores": {
+    "v1": {
+      "accuracy": 1.0,
+      "correct_rejection_rate": 1.0,
+      "incorrect_abstentions": 0,
+      "score": 2.0
+    },
+    "v2": {
+      "accuracy": 1.0,
+      "correct_rejection_rate": 1.0,
+      "incorrect_abstentions": 0,
+      "score": 2.0
+    }
+  },
+  "frozen": true
+}
+== 3. Ragas sobre validación (entorno aislado)
+/content/rag-eval/evaluation/ragas_eval.py:69: DeprecationWarning: Importing embedding_factory from ragas.embeddings is deprecated. Import directly from ragas.embeddings.base or use modern providers: from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  emb = embedding_factory("openai", model=os.getenv("EVAL_EMBED_MODEL", "gemini-embedding-001"), client=client)
+v01: faithfulness={'value': 1.0} relevancy={'value': 0.9894947392053091}
+v02: faithfulness={'error': 'IncompleteOutputException: The output is incomplete due to a max_tokens length limit.'} relevancy={'value': 0.9981989286852154}
+v03: faithfulness={'error': 'IncompleteOutputException: The output is incomplete due to a max_tokens length limit.'} relevancy={'value': 0.9895597790625605}
+v04: faithfulness={'value': 1.0} relevancy={'value': 0.9536816786065466}
+v05: faithfulness={'error': 'IncompleteOutputException: The output is incomplete due to a max_tokens length limit.'} relevancy={'value': 0.8447135799745097}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+v06: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+v07: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+== 4. Umbrales de regresión desde validación → thresholds.json (antes de ver el test)
+2026-12-21 11:10:52,666 INFO evaluation thresholds terminado en 0.0 s
+{
+  "created": "2026-12-21T11:10:52+00:00",
+  "source": "validation",
+  "validation_values": {
+    "recall@5": 1.0,
+    "accuracy": 1.0,
+    "correct_rejection_rate": 1.0,
+    "faithfulness": 1.0
+  },
+  "margins": {
+    "recall@5": 0.15,
+    "accuracy": 0.2,
+    "correct_rejection_rate": 0.34,
+    "faithfulness": 0.15
+  },
+  "floors": {
+    "recall@5": 0.6,
+    "accuracy": 0.5,
+    "correct_rejection_rate": 0.5,
+    "faithfulness": 0.6
+  },
+  "min": {
+    "recall@5": 0.85,
+    "accuracy": 0.8,
+    "correct_rejection_rate": 0.66,
+    "faithfulness": 0.85
+  },
+  "ragas_min_coverage": 0.8,
+  "max_incorrect_abstentions": 2
+}
+== 5. Test con la selección congelada: configuración A y B
+2026-12-21 11:10:54,222 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:11:03,802 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:11:03,806 INFO evaluation test_A t01 abst=False sources=['cdb-01']
+2026-12-21 11:11:09,200 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:11:17,380 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:11:17,384 INFO evaluation test_A t02 abst=False sources=['cdb-01']
+2026-12-21 11:11:24,213 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:11:32,322 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:11:32,327 INFO evaluation test_A t03 abst=False sources=['cdb-02']
+2026-12-21 11:11:39,173 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:11:48,339 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:11:48,342 INFO evaluation test_A t04 abst=False sources=['cdb-02']
+2026-12-21 11:11:54,207 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:12:02,330 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:12:02,335 INFO evaluation test_A t05 abst=False sources=['cdb-03']
+2026-12-21 11:12:09,165 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:12:17,131 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:12:17,134 INFO evaluation test_A t06 abst=False sources=['cdb-03']
+2026-12-21 11:12:24,247 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:12:32,127 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:12:32,131 INFO evaluation test_A t07 abst=False sources=['cdb-04']
+2026-12-21 11:12:39,200 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:12:47,699 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:12:47,704 INFO evaluation test_A t08 abst=False sources=['cdb-05']
+2026-12-21 11:12:54,183 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:13:02,469 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:13:02,472 INFO evaluation test_A t09 abst=False sources=['cdb-05']
+2026-12-21 11:13:09,182 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:13:17,135 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:13:17,141 INFO evaluation test_A t10 abst=False sources=['cdb-06']
+2026-12-21 11:13:24,218 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:13:32,056 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:13:32,060 INFO evaluation test_A t11 abst=False sources=['cdb-07']
+2026-12-21 11:13:39,210 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:13:47,290 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:13:47,293 INFO evaluation test_A t12 abst=False sources=['cdb-08']
+2026-12-21 11:13:54,396 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:14:02,341 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:14:02,348 INFO evaluation test_A t13 abst=False sources=['cdb-10', 'cdb-03']
+2026-12-21 11:14:09,182 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:14:17,097 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:14:17,104 INFO evaluation test_A t14 abst=False sources=['cdb-09']
+2026-12-21 11:14:24,204 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:14:24,208 INFO evaluation test_A t15 abst=True sources=[]
+2026-12-21 11:14:31,692 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:14:31,697 INFO evaluation test_A t16 abst=True sources=[]
+2026-12-21 11:14:39,206 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:14:39,209 INFO evaluation test_A t17 abst=True sources=[]
+2026-12-21 11:14:46,708 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:14:55,810 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:14:55,815 INFO evaluation test_A t18 abst=True sources=[]
+2026-12-21 11:15:01,707 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:15:01,711 INFO evaluation test_A t19 abst=True sources=[]
+2026-12-21 11:15:09,185 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:15:09,188 INFO evaluation test_A t20 abst=True sources=[]
+2026-12-21 11:15:09,362 INFO evaluation test terminado en 256.3 s
+2026-12-21 11:15:11,234 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:15:19,099 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:15:19,106 INFO evaluation test_B t01 abst=False sources=['cdb-01']
+2026-12-21 11:15:26,239 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:15:26,242 INFO evaluation test_B t02 abst=True sources=[]
+2026-12-21 11:15:33,727 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:15:42,585 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:15:42,592 INFO evaluation test_B t03 abst=False sources=['cdb-02']
+2026-12-21 11:15:48,736 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:15:56,784 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:15:56,788 INFO evaluation test_B t04 abst=False sources=['cdb-02']
+2026-12-21 11:16:03,744 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:16:13,879 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:16:13,882 INFO evaluation test_B t05 abst=False sources=['cdb-03']
+2026-12-21 11:16:18,716 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:16:26,727 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:16:26,732 INFO evaluation test_B t06 abst=False sources=['cdb-03']
+2026-12-21 11:16:33,762 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:16:42,153 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:16:42,160 INFO evaluation test_B t07 abst=False sources=['cdb-04']
+2026-12-21 11:16:48,764 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:16:48,767 INFO evaluation test_B t08 abst=True sources=[]
+2026-12-21 11:16:56,314 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:17:04,138 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:17:04,142 INFO evaluation test_B t09 abst=False sources=['cdb-05']
+2026-12-21 11:17:11,254 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:17:19,362 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:17:19,366 INFO evaluation test_B t10 abst=False sources=['cdb-06']
+2026-12-21 11:17:26,248 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:17:34,279 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:17:34,285 INFO evaluation test_B t11 abst=False sources=['cdb-07']
+2026-12-21 11:17:41,247 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:17:49,237 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:17:49,242 INFO evaluation test_B t12 abst=False sources=['cdb-08']
+2026-12-21 11:17:56,241 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:04,266 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:18:04,270 INFO evaluation test_B t13 abst=False sources=['cdb-10', 'cdb-03']
+2026-12-21 11:18:11,312 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:19,174 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:18:19,179 INFO evaluation test_B t14 abst=False sources=['cdb-09']
+2026-12-21 11:18:26,262 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:26,266 INFO evaluation test_B t15 abst=True sources=[]
+2026-12-21 11:18:33,732 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:33,736 INFO evaluation test_B t16 abst=True sources=[]
+2026-12-21 11:18:41,259 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:41,263 INFO evaluation test_B t17 abst=True sources=[]
+2026-12-21 11:18:48,761 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:48,767 INFO evaluation test_B t18 abst=True sources=[]
+2026-12-21 11:18:56,262 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:18:56,265 INFO evaluation test_B t19 abst=True sources=[]
+2026-12-21 11:19:03,744 INFO httpx2 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/embeddings "HTTP/1.1 200 OK"
+2026-12-21 11:19:03,747 INFO evaluation test_B t20 abst=True sources=[]
+2026-12-21 11:19:03,896 INFO evaluation test terminado en 233.7 s
+== 6. Ragas sobre el test (mismo evaluador para A y B)
+/content/rag-eval/evaluation/ragas_eval.py:69: DeprecationWarning: Importing embedding_factory from ragas.embeddings is deprecated. Import directly from ragas.embeddings.base or use modern providers: from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  emb = embedding_factory("openai", model=os.getenv("EVAL_EMBED_MODEL", "gemini-embedding-001"), client=client)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t01: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t02: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t03: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t04: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t05: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t06: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t07: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t08: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t09: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t10: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t11: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t12: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t13: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t14: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+/content/rag-eval/evaluation/ragas_eval.py:69: DeprecationWarning: Importing embedding_factory from ragas.embeddings is deprecated. Import directly from ragas.embeddings.base or use modern providers: from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  emb = embedding_factory("openai", model=os.getenv("EVAL_EMBED_MODEL", "gemini-embedding-001"), client=client)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t01: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t03: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t04: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t05: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t06: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t07: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t09: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t10: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t11: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t12: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t13: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+API call failed on attempt 1 (RateLimitError)
+Max retries exceeded. Total attempts: 1 (RateLimitError)
+t14: faithfulness={'error': 'InstructorRetryException: Error code: 429'} relevancy={'error': 'InstructorRetryException: Error code: 429'}
+== 7. Informe comparativo + control de regresiones
+# Informe de evaluación — RAG Club Deportivo Brisamar
+
+Única variable cambiada: **CHUNK_SIZE** A = 300 vs B = 1200 caracteres (solape 50, prompt `v1`, MIN_SIMILARITY = 0.6861, top-k = 5).
+
+Modelos: generación `gemini-3.1-flash-lite`, embeddings `gemini-embedding-001` (768 dim), evaluador `gemini-3-flash-preview` + `gemini-embedding-001`. Ragas 0.4.3, langchain-community 0.3.31. Commit `5359045`.
+
+Selección congelada en validación (2026-12-21T11:06:12+00:00): prompt `v1`, umbral 0.6861. Umbrales de regresión fijados en validación (2026-12-21T11:10:52+00:00).
+
+## Tabla comparativa (conjunto de test: 14 respondibles + 6 sin respuesta)
+
+| Métrica | A | B | B vs A |
+|---|---|---|---|
+| precision@5 (docs distintos / 5) | 0.23 | 0.23 | = |
+| recall@5 (docs distintos / docs relevantes) | 1.00 | 1.00 | = |
+| Exactitud (criterio §4, /14) | 1.00 | 0.86 | ▼ peor |
+| Rechazo correcto (/6 sin respuesta) | 1.00 | 1.00 | = |
+| Abstenciones incorrectas (nº, /14) | 0 | 2 | ▼ peor |
+| Faithfulness media (sobre evaluadas) | — | — | = |
+|   cobertura Faithfulness | 0.00 | 0.00 | = |
+| Response Relevancy media | — | — | = |
+|   cobertura Response Relevancy | 0.00 | 0.00 | = |
+| Latencia p50 (s) | 14.77 | 14.20 | ▲ mejor |
+| Latencia p95 (s) | 16.61 | 17.09 | ▼ peor |
+| Coste RAG total (USD, tarifa de pago) | 0.002621 | 0.003970 | ▼ peor |
+| Coste evaluador total (USD, aparte) | 0.001228 | 0.00 | ▲ mejor |
+
+Máximo alcanzable de precision@5 (por documentos relevantes / 5): 0.23.
+
+## Fallos y cobertura — test_A
+
+- Respuestas incorrectas (§4): ninguna
+- Abstenciones incorrectas: ninguna
+- Respuestas inventadas a preguntas sin respuesta: ninguna
+- Citas inválidas: ninguna
+- Errores del sistema: ninguno
+- faithfulness: evaluadas 0/14 elegibles (cobertura 0 %); no evaluables: {'error_evaluador': 14}; abstenciones excluidas: 6
+- answer_relevancy: evaluadas 0/14 elegibles (cobertura 0 %); no evaluables: {'error_evaluador': 14}; abstenciones excluidas: 6
+- Tokens RAG: {'gen_input': 7537, 'gen_output': 491, 'embed_input': 0} · tokens evaluador (separados): {'input': 699, 'output': 293}
+- **Control de regresiones**: FALLA → faithfulness: sin valor (no evaluable) — mínimo 0.85; cobertura Ragas: 0.0 < 0.8
+
+## Fallos y cobertura — test_B
+
+- Respuestas incorrectas (§4): t02, t08
+- Abstenciones incorrectas: t02, t08
+- Respuestas inventadas a preguntas sin respuesta: ninguna
+- Citas inválidas: ninguna
+- Errores del sistema: ninguno
+- faithfulness: evaluadas 0/12 elegibles (cobertura 0 %); no evaluables: {'error_evaluador': 12}; abstenciones excluidas: 8
+- answer_relevancy: evaluadas 0/12 elegibles (cobertura 0 %); no evaluables: {'error_evaluador': 12}; abstenciones excluidas: 8
+- Tokens RAG: {'gen_input': 13558, 'gen_output': 387, 'embed_input': 0} · tokens evaluador (separados): {'input': 0, 'output': 0}
+- **Control de regresiones**: FALLA → faithfulness: sin valor (no evaluable) — mínimo 0.85; cobertura Ragas: 0.0 < 0.8
+
+## Detalle por pregunta (A)
+
+| id | resp. | abst. | fuentes | P@5 | R@5 | correcta |
+|---|---|---|---|---|---|---|
+| t01 | sí | no | cdb-01 | 0.20 | 1.00 | sí |
+| t02 | sí | no | cdb-01 | 0.20 | 1.00 | sí |
+| t03 | sí | no | cdb-02 | 0.20 | 1.00 | sí |
+| t04 | sí | no | cdb-02 | 0.20 | 1.00 | sí |
+| t05 | sí | no | cdb-03 | 0.20 | 1.00 | sí |
+| t06 | sí | no | cdb-03 | 0.20 | 1.00 | sí |
+| t07 | sí | no | cdb-04 | 0.20 | 1.00 | sí |
+| t08 | sí | no | cdb-05 | 0.20 | 1.00 | sí |
+| t09 | sí | no | cdb-05 | 0.20 | 1.00 | sí |
+| t10 | sí | no | cdb-06 | 0.20 | 1.00 | sí |
+| t11 | sí | no | cdb-07 | 0.20 | 1.00 | sí |
+| t12 | sí | no | cdb-08 | 0.20 | 1.00 | sí |
+| t13 | sí | no | cdb-10, cdb-03 | 0.40 | 1.00 | sí |
+| t14 | sí | no | cdb-09 | 0.40 | 1.00 | sí |
+| t15 | no | sí | — | — | — | — |
+| t16 | no | sí | — | — | — | — |
+| t17 | no | sí | — | — | — | — |
+| t18 | no | sí | — | — | — | — |
+| t19 | no | sí | — | — | — | — |
+| t20 | no | sí | — | — | — | — |

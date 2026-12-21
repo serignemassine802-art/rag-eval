@@ -1,0 +1,284 @@
+{
+  "test_A": {
+    "n_total": 20,
+    "n_answerable": 14,
+    "n_unanswerable": 6,
+    "retrieval": {
+      "precision@5": 0.2286,
+      "recall@5": 1.0,
+      "max_precision@5": 0.2286,
+      "denominador": "14 preguntas respondibles; P@5 divide entre k=5; R@5 entre nº de docs relevantes",
+      "per_question": {
+        "t01": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t02": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t03": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t04": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t05": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t06": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t07": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t08": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t09": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t10": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t11": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t12": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t13": {
+          "p@5": 0.4,
+          "r@5": 1.0
+        },
+        "t14": {
+          "p@5": 0.4,
+          "r@5": 1.0
+        }
+      }
+    },
+    "generation": {
+      "accuracy": 1.0,
+      "correct": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t07",
+        "t08",
+        "t09",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14"
+      ],
+      "incorrect": [],
+      "incorrect_abstentions": 0,
+      "incorrect_abstention_ids": [],
+      "invalid_citation_ids": []
+    },
+    "refusal": {
+      "correct_rejection_rate": 1.0,
+      "correct_rejections": [
+        "t15",
+        "t16",
+        "t17",
+        "t18",
+        "t19",
+        "t20"
+      ],
+      "fabricated_answers": [],
+      "denominador": "6 preguntas sin respuesta"
+    },
+    "errors": [],
+    "latency_s": {
+      "p50": 14.767,
+      "p95": 16.605
+    },
+    "tokens_rag": {
+      "gen_input": 7537,
+      "gen_output": 491,
+      "embed_input": 0
+    },
+    "cost_rag_usd": 0.002621,
+    "ragas": {
+      "faithfulness": {
+        "mean": 0.9286,
+        "n_evaluated": 14,
+        "n_eligible": 14,
+        "coverage": 1.0,
+        "not_evaluable": {},
+        "abstentions_excluded": 6
+      },
+      "answer_relevancy": {
+        "mean": 0.893,
+        "n_evaluated": 14,
+        "n_eligible": 14,
+        "coverage": 1.0,
+        "not_evaluable": {},
+        "abstentions_excluded": 6
+      },
+      "evaluator_tokens": {
+        "input": 58054,
+        "output": 4181
+      },
+      "evaluator_cost_usd": 0.020785
+    }
+  },
+  "test_B": {
+    "n_total": 20,
+    "n_answerable": 14,
+    "n_unanswerable": 6,
+    "retrieval": {
+      "precision@5": 0.2286,
+      "recall@5": 1.0,
+      "max_precision@5": 0.2286,
+      "denominador": "14 preguntas respondibles; P@5 divide entre k=5; R@5 entre nº de docs relevantes",
+      "per_question": {
+        "t01": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t02": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t03": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t04": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t05": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t06": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t07": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t08": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t09": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t10": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t11": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t12": {
+          "p@5": 0.2,
+          "r@5": 1.0
+        },
+        "t13": {
+          "p@5": 0.4,
+          "r@5": 1.0
+        },
+        "t14": {
+          "p@5": 0.4,
+          "r@5": 1.0
+        }
+      }
+    },
+    "generation": {
+      "accuracy": 0.8571,
+      "correct": [
+        "t01",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t07",
+        "t09",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14"
+      ],
+      "incorrect": [
+        "t02",
+        "t08"
+      ],
+      "incorrect_abstentions": 2,
+      "incorrect_abstention_ids": [
+        "t02",
+        "t08"
+      ],
+      "invalid_citation_ids": []
+    },
+    "refusal": {
+      "correct_rejection_rate": 1.0,
+      "correct_rejections": [
+        "t15",
+        "t16",
+        "t17",
+        "t18",
+        "t19",
+        "t20"
+      ],
+      "fabricated_answers": [],
+      "denominador": "6 preguntas sin respuesta"
+    },
+    "errors": [],
+    "latency_s": {
+      "p50": 14.196,
+      "p95": 17.094
+    },
+    "tokens_rag": {
+      "gen_input": 13558,
+      "gen_output": 387,
+      "embed_input": 0
+    },
+    "cost_rag_usd": 0.00397,
+    "ragas": {
+      "faithfulness": {
+        "mean": 1.0,
+        "n_evaluated": 12,
+        "n_eligible": 12,
+        "coverage": 1.0,
+        "not_evaluable": {},
+        "abstentions_excluded": 8
+      },
+      "answer_relevancy": {
+        "mean": 0.9043,
+        "n_evaluated": 12,
+        "n_eligible": 12,
+        "coverage": 1.0,
+        "not_evaluable": {},
+        "abstentions_excluded": 8
+      },
+      "evaluator_tokens": {
+        "input": 57414,
+        "output": 3484
+      },
+      "evaluator_cost_usd": 0.019579
+    }
+  }
+}

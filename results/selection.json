@@ -1,0 +1,38 @@
+{
+  "created": "2026-12-21T11:06:12+00:00",
+  "based_on": "validation",
+  "config_used": "A",
+  "min_similarity": 0.6861,
+  "threshold_search": {
+    "aciertos": 10,
+    "total": 10
+  },
+  "best_scores_validation": {
+    "v01": 0.7753057699483523,
+    "v02": 0.7558381411318845,
+    "v03": 0.7103162074931441,
+    "v04": 0.7965951867811507,
+    "v05": 0.7525158970068596,
+    "v06": 0.7513410881294577,
+    "v07": 0.7935326570067911,
+    "v08": 0.6619754134631012,
+    "v09": 0.6222302027960734,
+    "v10": 0.636864668893296
+  },
+  "prompt_version": "v1",
+  "prompt_scores": {
+    "v1": {
+      "accuracy": 1.0,
+      "correct_rejection_rate": 1.0,
+      "incorrect_abstentions": 0,
+      "score": 2.0
+    },
+    "v2": {
+      "accuracy": 1.0,
+      "correct_rejection_rate": 1.0,
+      "incorrect_abstentions": 0,
+      "score": 2.0
+    }
+  },
+  "frozen": true
+}
