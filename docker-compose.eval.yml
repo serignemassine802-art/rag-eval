@@ -1,0 +1,20 @@
+# Evaluación real en local: docker compose -f docker-compose.eval.yml up --build --abort-on-container-exit
+# Requiere un archivo .env con GOOGLE_API_KEY (y LANGFUSE_* para las trazas). Resultados en ./results
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: rag}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+  eval:
+    build: {context: ., dockerfile: Dockerfile.eval}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/rag
+      TEST_DATABASE_URL: postgresql://postgres:postgres@db:5432/rag
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - ./results:/app/results

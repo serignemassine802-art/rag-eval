@@ -1,0 +1,11 @@
+# Evaluación completa en un contenedor (Windows/Mac/Linux con Docker Desktop, sin instalar Python).
+FROM python:3.13-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PYTHONPATH=src:. RAGAS_DO_NOT_TRACK=true
+COPY requirements.lock ./
+RUN pip install -r requirements.lock
+# Entorno AISLADO del evaluador (ragas==0.4.3, langchain-community==0.3.31)
+COPY evaluation/requirements-ragas.lock evaluation/
+RUN python -m venv evaluation/.venv-ragas && evaluation/.venv-ragas/bin/pip install -r evaluation/requirements-ragas.lock
+COPY . .
+CMD ["bash", "scripts/docker_eval.sh"]

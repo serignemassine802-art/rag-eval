@@ -82,7 +82,15 @@ El consumo de tokens del evaluador se mide aparte, con un *hook* HTTP, y se regi
    - Guarda `results/` en el repositorio.
 3. El flujo `ci` se ejecuta en cada push. Lanza los tests sin red y una reconstrucción completa con una **API simulada** (`tests/mock_openai_server.py`).
 
-### En local (Windows/PowerShell, Docker Desktop)
+### En local con Docker Desktop (sin instalar Python) — recomendado
+```powershell
+Copy-Item .env.example .env ; notepad .env      # pega GOOGLE_API_KEY y las claves de Langfuse, guarda
+docker compose -f docker-compose.eval.yml up --build --abort-on-container-exit
+docker compose -f docker-compose.eval.yml down
+```
+El contenedor ejecuta `pytest`, `pytest -m llm`, la reconstrucción completa desde un índice vacío, la calibración, el test A/B, Ragas, el informe y el control de regresiones. Los resultados quedan en `results/`.
+
+### En local sin Docker para la app (Windows/PowerShell)
 ```powershell
 docker compose up -d                       # PostgreSQL + pgvector
 py -3.13 -m venv .venv; .\.venv\Scripts\pip install -r requirements.lock
