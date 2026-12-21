@@ -69,6 +69,41 @@ El evaluador se ejecuta en un entorno separado, `evaluation/.venv-ragas`, con **
 
 El consumo de tokens del evaluador se mide aparte, con un *hook* HTTP, y se registra en trazas `ragas-evaluator` separadas de las trazas del RAG.
 
+## Resultados de la ejecución real (21/12/2026)
+
+La ejecución real se hizo en **Google Colab** (gratis) con `scripts/colab_eval.sh`:
+- PostgreSQL 16 + pgvector vacío.
+- `pytest`: 44 tests pasados.
+- `pytest -m llm`: 2 pasados.
+- Después: reconstrucción → calibración → test A/B → Ragas → informe → regresión.
+
+GitHub Actions no se pudo usar porque la cuenta está bloqueada por un problema de facturación de GitHub. Los flujos siguen en `.github/workflows/` para quien quiera reproducirlo allí.
+
+| Métrica | A (300) | B (1200) |
+|---|---|---|
+| precision@5 / recall@5 | 0.23 / 1.00 | 0.23 / 1.00 |
+| Exactitud (/14) | **1.00** | 0.86 |
+| Rechazo correcto (/6) | 1.00 | 1.00 |
+| Abstenciones incorrectas | 0 | 2 (t02, t08) |
+| Faithfulness / cobertura | 0.93 / 100 % | 1.00 / 100 % (12 elegibles) |
+| Response Relevancy | 0.89 | 0.90 |
+| Latencia p50 / p95 (s) | 14.8 / 16.6 | 14.2 / 17.1 |
+| Coste RAG / coste evaluador (USD) | 0.0026 / 0.02 | 0.0040 / 0.02 |
+
+Ganadora: **A**. Con fragmentos grandes, la similitud del mejor fragmento baja (dilución) y el umbral calibrado provoca abstenciones incorrectas en B. Control de regresiones sobre A: **PASA** (`results/regression_A.txt`). Detalle completo en [`results/report.md`](results/report.md) y en la revisión manual de 6 respuestas en [`results/manual_review.md`](results/manual_review.md).
+
+### Limitaciones y decisiones honestas
+- **Cambio de evaluador.** En el primer intento, Ragas usó `gemini-3-flash-preview` y agotó la cuota diaria gratuita (HTTP 429). Todas las muestras del test quedaron como `error_evaluador`, con cobertura 0, y el control de regresiones **falló**, como estaba previsto. Esos resultados se guardan en [`results/_intento1_cuota/`](results/_intento1_cuota/).
+- **Evaluador final.** Ragas se volvió a ejecutar sobre validación, A y B con el mismo evaluador `gemini-3.1-flash-lite`, que es **el mismo modelo que el generador**. Existe riesgo de sesgo de autoevaluación.
+- **Umbrales de regresión.** Se recalcularon a partir de validación con la misma regla fija (valor − margen, con suelo) y antes de mirar el test.
+- **Faithfulness puede fallar.** En t02 da 0.0 a una respuesta casi literal de la fuente (ver revisión manual). Por eso los umbrales llevan margen.
+- **Tokens de embeddings.** El endpoint de embeddings de Gemini (compatible con OpenAI) no devuelve `usage`, así que esos tokens figuran como 0. Su coste real es despreciable (0.15 $/M).
+- **Tokens de razonamiento.** Gemini 3 los cuenta como salida. Se contabilizan como `total − prompt`.
+- **Modelos de Gemini 2.5.** No están disponibles para claves nuevas (404); se usan los de la familia 3.x.
+- **Tamaño de los conjuntos.** Validación tiene 10 preguntas y test 20. Las diferencias entre A y B son indicativas, no estadísticamente significativas. Dos rechazos de A quedaron a menos de 0.003 del umbral.
+- **Corrección posterior.** Después de la ejecución se corrigió la extracción de citas agrupadas `[cdb-09, cdb-07]`, que en t14 solo registró una fuente. No afecta a ninguna métrica.
+- **Coste.** Se calcula con la tarifa de pago publicada, como referencia. La ejecución real se hizo en el nivel gratuito: 0 €.
+
 ## Ejecutar
 
 ### En GitHub (sin instalar nada)
