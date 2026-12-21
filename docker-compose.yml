@@ -1,0 +1,8 @@
+# PostgreSQL 16 + pgvector para ejecutar en local (gratis, Docker Desktop).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rag
+    ports: ["5432:5432"]

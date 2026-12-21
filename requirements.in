@@ -1,0 +1,8 @@
+# Entorno de la aplicación (RAG). Bloqueado en requirements.lock
+psycopg[binary]
+pgvector
+numpy
+openai
+langfuse
+python-dotenv
+pytest
